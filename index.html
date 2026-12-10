@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOD SOLDIERS TEAM GLOBAL | The World Shall Be Saved</title>
+    
+    <!-- SEO & SOCIAL SHARING (OPEN GRAPH) -->
+    <meta name="description" content="GST Global: A generation rising to fulfill the Great Commission with power and fire. Apostolic Mission established in 2009.">
+    <meta property="og:title" content="GOD SOLDIERS TEAM GLOBAL">
+    <meta property="og:description" content="The World Shall Be Saved. Join the Apostolic movement today.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1509024644558-2f56ce76c490?w=1200">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- External Assets -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --gold: #FFD700; 
+            --gold-dark: #b8860b;
+            --black: #050505;
+            --void: #000000;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-highlight: rgba(255, 215, 0, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @media (min-width: 769px) {
+            * { cursor: none !important; }
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- ADVANCED BACKGROUNDS --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000 100%);
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+            pointer-events: none;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%; height: 3px;
+            background: var(--gold);
+            z-index: 10001;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 10000;
+            pointer-events: none;
+            display: none;
+        }
+        @media (min-width: 769px) { .cursor-dot, .cursor-outline { display: block; } }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--gold); }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid var(--gold);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+
+        /* --- TYPOGRAPHY & REVEAL --- */
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: 2px; }
+
+        .display-text {
+            font-size: clamp(2.5rem, 8vw, 6.5rem);
+            line-height: 0.9;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff 40%, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(45deg, var(--gold), #fff, var(--gold-dark));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 20px; left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1450px;
+            padding: 12px 30px;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.6);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            top: 0; width: 100%; border-radius: 0;
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid var(--gold-dark);
+        }
+
+        .logo { font-size: 0.95rem; font-weight: 900; color: var(--white); text-decoration: none; font-family: 'Cinzel', serif; }
+        .logo span { color: var(--gold); }
+
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { 
+            color: rgba(255,255,255,0.7); 
+            font-size: 0.6rem; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 1.2px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- SECTIONS --- */
+        .section-padding { padding: 120px 20px; max-width: 1400px; margin: 0 auto; }
+        .section-header { margin-bottom: 40px; text-align: center; }
+        .section-tag { color: var(--gold); font-weight: 800; letter-spacing: 4px; font-size: 0.75rem; margin-bottom: 15px; display: block; }
+        .divider-gold { width: 60px; height: 2px; background: var(--gold); margin: 20px auto 40px; }
+
+        /* --- GLASS CARD --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            padding: 60px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(255, 215, 0, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        /* --- MAGNETIC BUTTONS --- */
+        .btn-magnetic-wrap { display: inline-block; position: relative; }
+        .btn-brutal {
+            padding: 15px 35px;
+            background: transparent;
+            border: 1px solid var(--white);
+            color: var(--white);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s, border-color 0.4s;
+            display: inline-block;
+            cursor: pointer;
+            z-index: 1;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+        .btn-brutal::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--gold);
+            z-index: -1;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-brutal:hover { color: var(--black) !important; border-color: var(--gold); }
+        .btn-brutal:hover::before { left: 0; }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .grid-floor {
+            position: absolute;
+            bottom: -30%; left: -50%;
+            width: 200%; height: 100%;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(500px) rotateX(75deg);
+            opacity: 0.1;
+            pointer-events: none;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* --- STATS --- */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.5); }
+        .stat-item { padding: 60px 20px; text-align: center; border-right: 1px solid var(--border); transition: 0.4s; }
+        .stat-number { font-size: 3.5rem; font-weight: 900; font-family: 'Cinzel', serif; color: var(--gold); }
+
+        /* --- FOUNDER --- */
+        .founder-container { max-width: 900px; margin: 0 auto; text-align: center; }
+        .founder-img-wrapper {
+            width: 280px; height: 280px; margin: 0 auto 40px; border-radius: 50%; overflow: hidden;
+            border: 4px solid var(--white); box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+        .founder-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .founder-desc p { color: #ccc; line-height: 1.8; margin-bottom: 20px; font-size: 1.1rem; }
+
+        /* --- LEADERS --- */
+        .leaders-list { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+        .leader-row {
+            display: flex; align-items: center; gap: 40px; background: rgba(255,255,255,0.02); padding: 30px;
+            border-radius: 30px; border: 1px solid var(--border); transition: 0.4s;
+        }
+        .leader-row:hover { border-color: var(--gold); transform: scale(1.02); background: rgba(255,215,0,0.05); }
+        .leader-img { width: 180px; height: 220px; flex-shrink: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+        .leader-img img { width: 100%; height: 100%; object-fit: cover; }
+        .leader-info h3 { font-size: 1.5rem; color: var(--white); margin-bottom: 5px; }
+        .leader-info .subtitle { color: var(--gold); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .leader-info p { color: #aaa; font-size: 0.95rem; line-height: 1.6; }
+
+        /* --- TESTIMONIALS SLIDER --- */
+        .testimonials-section { overflow: hidden; padding: 100px 0; border-top: 1px solid var(--border); }
+        .testimonials-swiper { padding: 40px 0 80px; }
+        .testimonial-slide {
+            max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 50px; padding: 0 20px;
+        }
+        .t-img-wrapper {
+            width: 220px; height: 220px; border-radius: 50%; overflow: hidden;
+            flex-shrink: 0; border: 4px solid var(--gold); background: #111;
+        }
+        .t-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .t-content { position: relative; text-align: left; }
+        .t-content .fa-quote-left { position: absolute; top: -10px; left: -40px; font-size: 1.5rem; color: var(--gold); opacity: 0.3; }
+        .t-text { font-size: 1.1rem; color: #ccc; line-height: 1.8; margin-bottom: 25px; }
+        .t-author { font-weight: 800; color: var(--gold); font-size: 1.2rem; display: block; border-top: 2px solid var(--gold); padding-top: 10px; width: fit-content; }
+        .t-region { color: #888; font-size: 0.8rem; font-style: italic; }
+
+        .swiper-pagination-bullet { background: #555 !important; opacity: 1; }
+        .swiper-pagination-bullet-active { background: var(--gold) !important; }
+        .swiper-button-next, .swiper-button-prev { color: var(--gold) !important; transform: scale(0.7); }
+
+        /* --- MISSIONS LIST GRID --- */
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .mission-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+        .mission-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        .mission-img { height: 200px; background-size: cover; background-position: center; }
+        .mission-info { padding: 25px; }
+        .mission-info h3 { font-size: 1.2rem; color: var(--gold); margin-bottom: 10px; }
+        .mission-info p { font-size: 0.9rem; color: #aaa; margin-bottom: 20px; line-height: 1.5; }
+        .btn-gallery { color: var(--gold); text-decoration: none; font-size: 0.8rem; font-weight: 800; border: 1px solid var(--gold); padding: 5px 15px; border-radius: 5px; transition: 0.3s; }
+        .btn-gallery:hover { background: var(--gold); color: black; }
+
+        /* --- BELIEFS --- */
+        .beliefs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .belief-item { 
+            background: var(--glass); padding: 30px; border-radius: 20px; border: 1px solid var(--border);
+            display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px;
+            transition: 0.3s;
+        }
+        .belief-item:hover { border-color: var(--gold); background: rgba(255,215,0,0.05); }
+        .belief-num { width: 40px; height: 40px; background: var(--gold); color: black; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+
+        /* --- FAQ / ACCEPTING JESUS --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--glass); border: 1px solid var(--border); border-radius: 15px; margin-bottom: 15px; overflow: hidden; cursor: pointer; transition: 0.3s; }
+        .faq-header { padding: 20px; font-weight: 700; color: var(--gold); display: flex; justify-content: space-between; align-items: center; }
+        .faq-content { padding: 0 20px; max-height: 0; overflow: hidden; transition: 0.4s ease; color: #ccc; }
+        .faq-item.active .faq-content { padding: 0 20px 20px; max-height: 200px; }
+        .faq-item.active i { transform: rotate(45deg); }
+
+        /* --- FOOTER VIDEO --- */
+        #enlist-footer { position: relative; padding: 150px 20px; text-align: center; overflow: hidden; }
+        .footer-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1; }
+        #footer-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); min-width: 100%; min-height: 100%; z-index: 0; object-fit: cover; }
+        #enlist-footer > div { position: relative; z-index: 2; }
+
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); z-index: 3000; display: none; justify-content: center; align-items: center; }
+        .modal-content { background: #111; border: 1px solid var(--gold); padding: 50px; border-radius: 30px; max-width: 800px; width: 90%; position: relative; }
+        .modal-overlay.active { display: flex; }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 2rem; color: var(--gold); cursor: pointer; }
+
+        @media (max-width: 1100px) {
+            .nav-links { gap: 8px; }
+            .nav-links a { font-size: 0.5rem; }
+            .missions-grid { grid-template-columns: repeat(2, 1fr); }
+            .beliefs-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .display-text { font-size: 3.5rem; }
+            .glass-card { padding: 40px 20px; }
+            .missions-grid { grid-template-columns: 1fr; }
+            .leader-row { flex-direction: column; text-align: center; }
+            .testimonial-slide { flex-direction: column; text-align: center; gap: 30px; }
+            .t-content .fa-quote-left { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="bg-overlay"></div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- UPDATED NAVIGATION -->
+    <nav id="navbar">
+        <a href="#" class="logo">GOD SOLDIERS TEAM <span>GLOBAL</span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#story">Our Story</a>
+            <a href="#vision">Vision & Missions</a>
+            <a href="#founder">Founder</a>
+            <a href="#missions">Missions</a>
+            <a href="#arts">Arts Hub</a>
+            <a href="#blogs">Blogs</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div style="color: var(--gold); font-size: 1.5rem; cursor: pointer; display: none;" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+        <div class="grid-floor" id="floor"></div>
+        <div class="hero-content" data-aos="zoom-out" data-aos-duration="1500">
+            <p style="letter-spacing: 6px; color: var(--gold); margin-bottom: 25px; text-transform: uppercase; font-weight: 800; font-size: 0.85rem; font-family: 'Cinzel';">EST. 2009 • APOSTOLIC MISSION</p>
+            <h1 class="display-text">THE WORLD<br>SHALL BE <span class="gold-gradient-text">SAVED</span></h1>
+            <p style="max-width: 650px; margin: 0 auto 40px; color: #aaa; font-size: 1.1rem; font-weight: 300;">We are the Soldiers of the Cross. A generation rising to fulfill the Great Commission with power and fire.</p>
+            
+            <div class="btn-magnetic-wrap">
+                <a href="#contact" class="btn-brutal btn-magnetic">JOIN THE ARMY</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats-grid" id="stats-section">
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-number"><span class="counter" data-target="25">0</span>+</div>
+            <p style="color: var(--gold); letter-spacing: 2px; font-size: 0.7rem; font-weight: 800;">STATES REACHED</p>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-number"><span class="counter" data-target="3000">0</span></div>
+            <p style="color: var(--gold); letter-spacing: 2px; font-size: 0.7rem; font-weight: 800;">SOULS / MEETING</p>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-number"><span class="counter" data-target="12">0</span></div>
+            <p style="color: var(--gold); letter-spacing: 2px; font-size: 0.7rem; font-weight: 800;">ACTIVE MISSIONS</p>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+            <div class="stat-number">24/7</div>
+            <p style="color: var(--gold); letter-spacing: 2px; font-size: 0.7rem; font-weight: 800;">PRAYER LINE</p>
+        </div>
+    </section>
+
+    <!-- STORY SECTION -->
+    <section id="story" class="section-padding">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; align-items: center;">
+            <div data-aos="fade-right">
+                <span class="section-tag">VISION & MISSION</span>
+                <h2 style="font-size: 3.5rem; font-family: 'Cinzel'; line-height: 1; margin-bottom: 30px;">"I LEFT THE 99 FOR THE ONE"</h2>
+                <p style="color: #aaa; font-size: 1.1rem; margin-bottom: 30px; line-height: 1.8;">
+                    One night, Daniel received this powerful message in a dream, followed by the voice of the Holy Spirit declaring, "The world shall be saved!" He awoke with his heart pounding. Though initially overwhelmed by doubt, he soon realized that God was calling him to something far greater than he could imagine. That divine encounter became the foundation of GOD SOLDIERS TEAM GLOBAL. With a burning passion for the lost, Daniel began travelling across India, organizing evangelistic crusades and proclaiming the Gospel of Jesus Christ. What started as a small ministry grew into gatherings of thousands, witnessing over 1,000 decisions for Christ in a single service and up to 3,000 throughout a meeting. And this is not just a testimony of the past; the harvest continues to grow and multiply.
+
+Our mission is to reach the unreached, save the lost, proclaim the Gospel, and carry the message of Jesus Christ to every nation.
+
+ONE CALLING. ONE MISSION. THE WORLD SHALL BE SAVED!
+                </p>
+            </div>
+            <div data-aos="zoom-in" style="position: relative;">
+                <div style="border: 1px solid var(--gold); border-radius: 30px; padding: 15px; transform: rotate(2deg);">
+                    <img src="https://images.unsplash.com/photo-1509024644558-2f56ce76c490?auto=format&fit=crop&w=800&q=80" alt="Crusade" style="width: 100%; border-radius: 20px; display: block;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section id="founder" class="section-padding">
+        <div class="founder-container" data-aos="fade-up">
+            <div class="founder-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="K. Daniel Founder">
+            </div>
+            <h2 style="font-size: 3rem; margin-bottom: 20px;">Our Founder</h2>
+            <div class="divider-gold"></div>
+            <div class="founder-desc">
+                <p>K. Daniel is the founder of GOD SOLDIERS TEAM GLOBAL. He is an evangelist who has spent most of his ministry preaching the gospel in more than 25 states in India and globally. As a missionary, Daniel has led thousands of people to Christ face-to-face through open-air evangelistic campaigns in some of the most dangerous, difficult, and remote locations on earth.</p>
+                <p class="founder-quote">
+                    "God is working to create a community of redeemed people from every tribe, tongue and nation for His glory."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">VOICES OF DISCIPLE</span>
+            <h2>SOLDIER'S TESTIMONIALS</h2>
+            <div class="divider-gold"></div>
+        </div>
+
+        <div class="swiper testimonials-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="testimonial-slide">
+                        <div class="t-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="Soldier 1">
+                        </div>
+                        <div class="t-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p class="t-text">I am Srimati Anicha Churin .
+In 2022, I met Pastor Israel Sagar when he preached at our church. Through Ecclesiastes 11:9-10, my life was transformed. I joined the ministry, letting go of many mistakes and sins.  
+Despite my father’s and sister’s illnesses, I remained in the ministry, and God continues to guide me. No matter the difficulties, we must never leave the Lord but give Him the first place in our lives.  
+I am grateful to Almighty God, through whom my life has changed.</p>
+                            <span class="t-author">Srimati Anicha Churin</span>
+                            <span class="t-region">North-East Missions Team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-slide">
+                        <div class="t-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" alt="Soldier 2">
+                        </div>
+                        <div class="t-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p class="t-text">I was lost in addiction until GST Global visited my village. The power of the Cross broke my chains in one meeting. Today, I am a frontline soldier preaching the same freedom.</p>
+                            <span class="t-author">Samuel Raj</span>
+                            <span class="t-region">North India Team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-slide">
+                        <div class="t-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=400&q=80" alt="Soldier 3">
+                        </div>
+                        <div class="t-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p class="t-text">I am Anurag, and my journey with God began before I was born. While I was in my mother’s womb, she heard God’s voice and dedicated me to His ministry.  
+Growing up, I was raised in a spiritual atmosphere, but in my teenage years, I drifted away, influenced by the world and doubting religion. One day, I met Brother Daniel, who taught me about God and connected me to prayer groups. My heart slowly changed, and I realized my purpose.  
+I fully surrendered to God and joined Bible college, where I had a divine encounter and received His anointing. Now, I am fully committed to His work, living for His glory.</p>
+                            <span class="t-author">Bro.Anurag</span>
+                            <span class="t-region">South India Missions Team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-slide">
+                        <div class="t-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Soldier 4">
+                        </div>
+                        <div class="t-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p class="t-text">GST Global has given me a new lens through which to see the world. It is not just about religion; it's about a living fire and the salvation of souls.</p>
+                            <span class="t-author">Ps. Arjun K.</span>
+                            <span class="t-region">Uttarakhand Mission Team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-slide">
+                        <div class="t-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Soldier 5">
+                        </div>
+                        <div class="t-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p class="t-text">Seeing thousands set free during the crusades is something I'll never forget. This is the true Great Commission in action.</p>
+                            <span class="t-author">Sister Priya</span>
+                            <span class="t-region">Missions Logistics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    
+    <!-- MISSIONS LIST (ALL 10 MISSIONS) -->
+    <section id="missions" class="section-padding">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">GLOBAL DEPLOYMENT</span>
+            <h2>OUR MISSIONS</h2>
+            <div class="divider-gold"></div>
+        </div>
+        <div class="missions-grid">
+            <!-- 1 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1523050853064-88698334466b?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Disciple School</h3>
+                    <p>[Raising Missionaries] Training soldiers of the cross for global impact.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Disciple School')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1514525253361-bee8a187449b?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Culture & Arts Hub</h3>
+                    <p>[Worship & Music School] Using creativity to honor the King.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Arts Hub')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Encounter Nights</h3>
+                    <p>[All Night Prayers] Desperate seeking of God's presence and power.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Encounter Nights')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus War Room Mission</h3>
+                    <p>[Prayer Warriors 24/7] Standing in the gap for nations and souls.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('War Room')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Shepherds Mission</h3>
+                    <p>[Building Body of Christ] Servant's Meet and leadership development.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Shepherds Mission')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1504052434139-383600b206c2?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Faith Mission</h3>
+                    <p>[Tracks & God's Word Distribution] Spreading the Gospel in print.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Faith Mission')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1475721027187-4024733924f7?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Gospel Mission</h3>
+                    <p>[Global Conferences] Apostolic gatherings for fire and awakening.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Gospel Mission')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Children Mission</h3>
+                    <p>Raising a generation of fire-carriers from childhood.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Children Mission')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 9 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1509024644558-2f56ce76c490?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Cross Mission</h3>
+                    <p>[Training Followers] Bible Study focused on carrying your own cross.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Cross Mission')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+            <!-- 10 -->
+            <div class="mission-card" data-aos="fade-up">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1469571483359-0a693633519c?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="mission-info">
+                    <h3>Jesus Love Mission</h3>
+                    <p>[Charity] Loving the least of these through practical support.</p>
+                    <a href="javascript:void(0)" onclick="openGallery('Love Mission')" class="btn-gallery">View Gallery</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISCIPLE SCHOOL -->
+    <section id="school" class="section-padding">
+        <div style="background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80'); background-size: cover; padding: 60px; border-radius: 40px; border: 1px solid var(--border); text-align: center;">
+            <span class="section-tag">ARMORY</span>
+            <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 20px;">JESUS DISCIPLE SCHOOL</h2>
+            <p style="max-width: 700px; margin: 0 auto 40px; color: #ccc;">Training men and women to become spiritual warriors. Learn to walk in the Word and carry the fire.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="javascript:void(0)" onclick="openPage('Disciple School', 'Our program is designed to strip away the distractions of the world and build a solid foundation of faith. We offer 3-month intensive training sessions covering theology, apologetics, and practical evangelism.')" class="btn-brutal">Program Info</a>
+            </div>
+        </div>
+    </section>
+
+ <!-- JESUS CULTURE & ARTS HUB -->
+    <section id="school" class="section-padding">
+        <div style="background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80'); background-size: cover; padding: 60px; border-radius: 40px; border: 1px solid var(--border); text-align: center;">
+            <span class="section-tag">KINGDOM CREATIVITY</span>
+            <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 20px;">JESUS CULTURE & ARTS HUB</h2>
+            <p style="max-width: 700px; margin: 0 auto 40px; color: #ccc;">Enrol, Equip, Encourage. Offer your God-given talents back to Him. 
+                    Whether it's music, leadership, preaching, or art—use it for His glory.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="javascript:void(0)" onclick="openPage('Disciple School', 'Our program is to Enrol, Equip, Encourage. Offer your God-given talents back to Him. 
+                    Whether it's music, leadership, preaching, or art—use it for His glory.')" class="btn-brutal">Program Info</a>
+            </div>
+        </div>
+    </section>
+  
+    <!-- BELIEFS (12 POINTS) -->
+    <section id="beliefs" class="section-padding">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">FOUNDATION</span>
+            <h2>OUR CORE BELIEFS</h2>
+            <div class="divider-gold"></div>
+        </div>
+        <div class="beliefs-grid" data-aos="fade-up">
+            <div class="belief-item"><div class="belief-num">1</div><p>True Repentance</p></div>
+            <div class="belief-item"><div class="belief-num">2</div><p>Born Again Life</p></div>
+            <div class="belief-item"><div class="belief-num">3</div><p>Water Baptism</p></div>
+            <div class="belief-item"><div class="belief-num">4</div><p>One God</p></div>
+            <div class="belief-item"><div class="belief-num">5</div><p>The Father</p></div>
+            <div class="belief-item"><div class="belief-num">6</div><p>The Son</p></div>
+            <div class="belief-item"><div class="belief-num">7</div><p>The Holy Spirit</p></div>
+            <div class="belief-item"><div class="belief-num">8</div><p>Spirit Baptism</p></div>
+            <div class="belief-item"><div class="belief-num">9</div><p>Divine Healing</p></div>
+            <div class="belief-item"><div class="belief-num">10</div><p>Marriage & Sexuality</p></div>
+            <div class="belief-item"><div class="belief-num">11</div><p>Judgement</p></div>
+            <div class="belief-item"><div class="belief-num">12</div><p>Eternal Life</p></div>
+        </div>
+    </section>
+
+    <!-- ACCEPTING JESUS NOW -->
+    <section id="accept" class="section-padding">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">THE DECISION</span>
+            <h2>ACCEPTING JESUS NOW</h2>
+            <div class="divider-gold"></div>
+        </div>
+        <div class="faq-container" data-aos="fade-up">
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-header">IF YES? <i class="fas fa-plus"></i></div>
+                <div class="faq-content">You are accepting love and eternal life. God works within you to renew your purpose.</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-header">WHO IS JESUS CHRIST? <i class="fas fa-plus"></i></div>
+                <div class="faq-content">The Son of God, savior of the world, who came in human form to forgive us.</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-header">WHY DO WE NEED JESUS? <i class="fas fa-plus"></i></div>
+                <div class="faq-content">He paid the penalty for our sins on the cross so that we would not have to.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH VIDEO BACKGROUND -->
+    <footer id="enlist-footer">
+        <div class="footer-overlay"></div>
+        <video id="footer-video" autoplay muted loop playsinline>
+            <source src="https://player.vimeo.com/external/494252666.hd.mp4?s=2f5c711797f619934376485038c9281a89667794&profile_id=175" type="video/mp4">
+        </video>
+        <div data-aos="fade-up">
+            <h2 style="font-size: 3.5rem; margin-bottom: 20px;">JOIN THE ARMY</h2>
+            <p style="margin-bottom: 40px; color: #ccc;">The world is waiting for the manifestation of the Sons of God.</p>
+            <div class="btn-magnetic-wrap">
+                <a href="mailto:godsoldiersteam@gmail.com" class="btn-brutal btn-magnetic">ENLIST NOW</a>
+            </div>
+            <div style="margin-top: 60px; color: var(--gold); display: flex; justify-content: center; gap: 30px; font-size: 1.8rem;">
+                <i class="fab fa-youtube" style="cursor: pointer;"></i>
+                <i class="fab fa-instagram" style="cursor: pointer;"></i>
+                <i class="fab fa-facebook" style="cursor: pointer;"></i>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.7rem; color: #444;">© 2026 GST GLOBAL. DESIGNED WITH GLORY.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL OVERLAY -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        let mouseX = 0, mouseY = 0;
+
+        window.onload = function() {
+            AOS.init({ duration: 1000, once: false });
+            initParticles();
+            animateParticles();
+            initMagneticButtons();
+
+            // Statistics Counter Logic
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        counters.forEach(c => {
+                            c.innerText = '0';
+                            const target = +c.getAttribute('data-target');
+                            const speed = target / 50; 
+                            const update = () => {
+                                const cur = +c.innerText;
+                                if (cur < target) {
+                                    c.innerText = Math.ceil(cur + speed);
+                                    setTimeout(update, 40);
+                                } else c.innerText = target;
+                            };
+                            update();
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            const statsSection = document.getElementById('stats-section');
+            if(statsSection) observer.observe(statsSection);
+
+            // Initialize Testimonials Swiper
+            new Swiper('.testimonials-swiper', {
+                loop: true,
+                speed: 800,
+                autoplay: { delay: 5000, disableOnInteraction: false },
+                pagination: { el: '.swiper-pagination', clickable: true },
+                navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                grabCursor: true,
+            });
+        };
+
+        // Magnetic Buttons
+        function initMagneticButtons() {
+            const btns = document.querySelectorAll('.btn-magnetic');
+            btns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width/2;
+                    const y = e.clientY - rect.top - rect.height/2;
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0, 0)`;
+                });
+            });
+        }
+
+        // Particles System
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.onresize = resize; resize();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.color = Math.random() > 0.8 ? '#FFD700' : '#444';
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 180) {
+                    const force = (180 - dist) / 180;
+                    this.x -= (dx / dist) * force * 5; 
+                    this.y -= (dy / dist) * force * 5;
+                }
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill(); }
+        }
+        function initParticles() { particles = []; for(let i=0; i<120; i++) particles.push(new Particle()); }
+        function animateParticles() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); }
+
+        // Cursor & Mouse Coordinates
+        const dot = document.querySelector('.cursor-dot');
+        const outline = document.querySelector('.cursor-outline');
+        window.onmousemove = (e) => {
+            mouseX = e.clientX; mouseY = e.clientY;
+            dot.style.left = `${mouseX}px`; dot.style.top = `${mouseY}px`;
+            outline.animate({ left: `${mouseX}px`, top: `${mouseY}px` }, { duration: 400, fill: "forwards" });
+            if (e.target.closest('a, button, .mission-card, .faq-item')) {
+                outline.style.width = '70px'; outline.style.height = '70px'; outline.style.background = 'rgba(255,215,0,0.1)';
+            } else {
+                outline.style.width = '40px'; outline.style.height = '40px'; outline.style.background = 'transparent';
+            }
+        };
+
+        function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); document.body.style.overflow = 'auto'; }
+        function openPage(t, b) {
+            document.getElementById('modalBody').innerHTML = `<h2 style="color:var(--gold); font-family:Cinzel; margin-bottom:20px;">${t}</h2>${b}`;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function openGallery(n) { openPage(n + " Gallery", `<div style="height:350px; background:#111; display:flex; align-items:center; justify-content:center; border-radius:15px; border:1px solid var(--border);">[Feed Content Placeholder]</div>`); }
+        function openArtsHub() { openPage("Arts Hub", "<p style='color:#ccc;'>Enrol, Equip, Encourage. Offer your talents to God. This section is being updated with new creative works.</p>"); }
+
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            const progress = document.getElementById('scroll-progress');
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / height) * 100;
+            progress.style.width = scrolled + "%";
+            
+            if (window.scrollY > 50) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+        };
+    </script>
+</body>
+</html>
