@@ -1722,6 +1722,10 @@
         .event-card span { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
         .events-cta { margin-top: 1.5rem; }
         @media (max-width: 768px) { .events-grid { grid-template-columns: 1fr; } .event-card { padding: 1.1rem; } }
+
+        /* --- FOOTER SOCIALS: ONE ROW, GOLD --- */
+        .social-links { display: flex !important; flex-direction: row; align-items: center; justify-content: center; gap: 1.4rem; }
+        .social-links i, .social-links a { color: var(--gold) !important; font-size: 1.6rem; line-height: 1; display: inline-flex; align-items: center; }
     </style>
 </head>
 <body>
@@ -1838,6 +1842,19 @@
                 <div class="swiper-slide">
                     <div class="testimonial-slide">
                         <div class="t-img-wrapper">
+                            <img src="Anurag.jpeg" alt="Bro. Anurag" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' fill='%23050505'/%3E%3Ccircle cx='400' cy='340' r='150' fill='none' stroke='%23FFD700' stroke-width='6'/%3E%3Ctext x='400' y='365' text-anchor='middle' font-family='Georgia,serif' font-size='72' font-weight='700' fill='%23FFD700'%3EGST%3C/text%3E%3Ctext x='400' y='575' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' letter-spacing='8' fill='%23ffffff'%3EGLOBAL%3C/text%3E%3C/svg%3E'">
+                        </div>
+                        <div class="t-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p class="t-text">My journey with God began before I was born—my mother dedicated me to His ministry while I was in her womb. In my teenage years, I drifted away, but Brother Daniel taught me about God and connected me to prayer groups. <strong class="t-highlight">I fully surrendered</strong> and joined Bible college, where I received His anointing. Now, I am fully committed to His work.</p>
+                            <span class="t-author">Bro. Anurag</span>
+                            <span class="t-region">South India Missions Team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-slide">
+                        <div class="t-img-wrapper">
                             <img src="Srimati.jpeg" alt="Srimati Anicha Churin" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' fill='%23050505'/%3E%3Ccircle cx='400' cy='340' r='150' fill='none' stroke='%23FFD700' stroke-width='6'/%3E%3Ctext x='400' y='365' text-anchor='middle' font-family='Georgia,serif' font-size='72' font-weight='700' fill='%23FFD700'%3EGST%3C/text%3E%3Ctext x='400' y='575' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' letter-spacing='8' fill='%23ffffff'%3EGLOBAL%3C/text%3E%3C/svg%3E'">
                         </div>
                         <div class="t-content">
@@ -1871,19 +1888,6 @@
                             <p class="t-text">Praise the Lord! I’m Shiloah, chosen by God for His purpose. Though I once wandered away, <strong class="t-highlight">His unfailing grace brought me back to Him</strong>. By His grace, I have completed my Bachelor’s in Theology and am pursuing higher studies while leading the Southern Team of God’s Soldiers. My heart’s desire is to fulfill His purpose and serve Him faithfully all my life.</p>
                             <span class="t-author">Bro Shiloah</span>
                             <span class="t-region">South India Team</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="testimonial-slide">
-                        <div class="t-img-wrapper">
-                            <img src="Anurag.jpeg" alt="Bro. Anurag" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' fill='%23050505'/%3E%3Ccircle cx='400' cy='340' r='150' fill='none' stroke='%23FFD700' stroke-width='6'/%3E%3Ctext x='400' y='365' text-anchor='middle' font-family='Georgia,serif' font-size='72' font-weight='700' fill='%23FFD700'%3EGST%3C/text%3E%3Ctext x='400' y='575' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' letter-spacing='8' fill='%23ffffff'%3EGLOBAL%3C/text%3E%3C/svg%3E'">
-                        </div>
-                        <div class="t-content">
-                            <i class="fas fa-quote-left"></i>
-                            <p class="t-text">My journey with God began before I was born—my mother dedicated me to His ministry while I was in her womb. In my teenage years, I drifted away, but Brother Daniel taught me about God and connected me to prayer groups. <strong class="t-highlight">I fully surrendered</strong> and joined Bible college, where I received His anointing. Now, I am fully committed to His work.</p>
-                            <span class="t-author">Bro. Anurag</span>
-                            <span class="t-region">South India Missions Team</span>
                         </div>
                     </div>
                 </div>
@@ -2139,32 +2143,6 @@ All glory to God! ❤️</p>
         </div>
     </section>
   
-    <!-- BELIEFS (Added numbering 1-12 to circles) -->
-    <section id="beliefs" class="section-padding">
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-tag">Foundation</span>
-            <h2>Our Core Beliefs</h2>
-            <div class="divider-gold"></div>
-        </div>
-        <p class="beliefs-intro">Twelve foundations. One faith. Tap a bubble to learn.</p>
-        <div class="beliefs-grid" data-aos="fade-up">
-            <button type="button" class="belief-item" data-title="True Repentance" data-meaning="Turning away from sin and turning fully to God." data-ref="Acts 3:19"><span>True Repentance</span></button>
-            <button type="button" class="belief-item" data-title="Born Again Life" data-meaning="A new life in Christ, made alive by the Spirit of God." data-ref="John 3:3"><span>Born Again Life</span></button>
-            <button type="button" class="belief-item" data-title="Water Baptism" data-meaning="Obedience to Christ and a public declaration of faith in Him." data-ref="Romans 6:4"><span>Water Baptism</span></button>
-            <button type="button" class="belief-item" data-title="One God" data-meaning="There is one true God, sovereign over all creation." data-ref="Deuteronomy 6:4"><span>One God</span></button>
-            <button type="button" class="belief-item" data-title="The Father" data-meaning="God the Father, Creator of heaven and earth, who loves His children." data-ref="Genesis 1:1"><span>The Father</span></button>
-            <button type="button" class="belief-item" data-title="The Son" data-meaning="Jesus Christ, the Son of God, our Saviour and Lord." data-ref="John 1:14"><span>The Son</span></button>
-            <button type="button" class="belief-item" data-title="The Holy Spirit" data-meaning="The Holy Spirit dwells in believers, teaching and guiding them." data-ref="John 14:26"><span>The Holy Spirit</span></button>
-            <button type="button" class="belief-item" data-title="Spirit Baptism" data-meaning="The Holy Spirit empowers believers to witness for Christ." data-ref="Acts 1:8"><span>Spirit Baptism</span></button>
-            <button type="button" class="belief-item" data-title="Divine Healing" data-meaning="Jesus still heals today; by His wounds we are healed." data-ref="Isaiah 53:5"><span>Divine Healing</span></button>
-            <button type="button" class="belief-item" data-title="Marriage & Sexuality" data-meaning="Marriage is a holy covenant between a man and a woman." data-ref="Genesis 2:24"><span>Marriage & Sexuality</span></button>
-            <button type="button" class="belief-item" data-title="Judgement" data-meaning="Jesus Christ will judge the living and the dead." data-ref="Acts 17:31"><span>Judgement</span></button>
-            <button type="button" class="belief-item" data-title="Eternal Life" data-meaning="Whoever believes in Jesus receives eternal life." data-ref="John 3:16"><span>Eternal Life</span></button>
-        </div>
-        <div class="belief-panel" id="beliefPanel" aria-live="polite"><h3 id="beliefPanelTitle">Tap a bubble</h3><p id="beliefPanelMeaning">Each bubble holds one foundation of our faith.</p><p class="belief-panel-ref" id="beliefPanelRef"></p></div>
-        <p class="beliefs-verse">“Contend for the faith that was once for all entrusted to God's holy people.”<span>— Jude 1:3</span></p>
-    </section>
-
     <!-- ACCEPTING JESUS NOW -->
     <section id="accept" class="section-padding">
         <div class="section-header" data-aos="fade-up">
@@ -2195,6 +2173,32 @@ All glory to God! ❤️</p>
         </div>
     </section>
 
+    <!-- BELIEFS (Added numbering 1-12 to circles) -->
+    <section id="beliefs" class="section-padding">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Foundation</span>
+            <h2>Our Core Beliefs</h2>
+            <div class="divider-gold"></div>
+        </div>
+        <p class="beliefs-intro">Twelve foundations. One faith. Tap a bubble to learn.</p>
+        <div class="beliefs-grid" data-aos="fade-up">
+            <button type="button" class="belief-item" data-title="True Repentance" data-meaning="Turning away from sin and turning fully to God." data-ref="Acts 3:19"><span>True Repentance</span></button>
+            <button type="button" class="belief-item" data-title="Born Again Life" data-meaning="A new life in Christ, made alive by the Spirit of God." data-ref="John 3:3"><span>Born Again Life</span></button>
+            <button type="button" class="belief-item" data-title="Water Baptism" data-meaning="Obedience to Christ and a public declaration of faith in Him." data-ref="Romans 6:4"><span>Water Baptism</span></button>
+            <button type="button" class="belief-item" data-title="One God" data-meaning="There is one true God, sovereign over all creation." data-ref="Deuteronomy 6:4"><span>One God</span></button>
+            <button type="button" class="belief-item" data-title="The Father" data-meaning="God the Father, Creator of heaven and earth, who loves His children." data-ref="Genesis 1:1"><span>The Father</span></button>
+            <button type="button" class="belief-item" data-title="The Son" data-meaning="Jesus Christ, the Son of God, our Saviour and Lord." data-ref="John 1:14"><span>The Son</span></button>
+            <button type="button" class="belief-item" data-title="The Holy Spirit" data-meaning="The Holy Spirit dwells in believers, teaching and guiding them." data-ref="John 14:26"><span>The Holy Spirit</span></button>
+            <button type="button" class="belief-item" data-title="Spirit Baptism" data-meaning="The Holy Spirit empowers believers to witness for Christ." data-ref="Acts 1:8"><span>Spirit Baptism</span></button>
+            <button type="button" class="belief-item" data-title="Divine Healing" data-meaning="Jesus still heals today; by His wounds we are healed." data-ref="Isaiah 53:5"><span>Divine Healing</span></button>
+            <button type="button" class="belief-item" data-title="Marriage & Sexuality" data-meaning="Marriage is a holy covenant between a man and a woman." data-ref="Genesis 2:24"><span>Marriage & Sexuality</span></button>
+            <button type="button" class="belief-item" data-title="Judgement" data-meaning="Jesus Christ will judge the living and the dead." data-ref="Acts 17:31"><span>Judgement</span></button>
+            <button type="button" class="belief-item" data-title="Eternal Life" data-meaning="Whoever believes in Jesus receives eternal life." data-ref="John 3:16"><span>Eternal Life</span></button>
+        </div>
+        <div class="belief-panel" id="beliefPanel" aria-live="polite"><h3 id="beliefPanelTitle">Tap a bubble</h3><p id="beliefPanelMeaning">Each bubble holds one foundation of our faith.</p><p class="belief-panel-ref" id="beliefPanelRef"></p></div>
+        <p class="beliefs-verse">“Contend for the faith that was once for all entrusted to God's holy people.”<span>— Jude 1:3</span></p>
+    </section>
+
     <!-- FOOTER WITH VIDEO BACKGROUND -->
     <footer id="enlist-footer">
         <div class="footer-overlay"></div>
@@ -2213,7 +2217,7 @@ All glory to God! ❤️</p>
                 <a href="https://www.instagram.com/god_soldiers_team" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 <i class="fab fa-facebook"></i>
             </div>
-            <p class="footer-copyright">© 2026 GST GLOBAL. DESIGNED WITH GLORY.</p>
+            <p class="footer-copyright">© 2026 GST GLOBAL. BUILT BY ARILO.</p>
         </div>
     </footer>
 
